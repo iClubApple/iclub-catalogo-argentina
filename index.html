@@ -2220,7 +2220,7 @@
     const EXCHANGE_RATE_SHEET_NAME = "PRECIOS EQUIPOS APPLE";
     const EXCHANGE_RATE_RANGE = "B1";
     const SOURCE_LABEL = "Stock equipos y ofertas";
-    const CATALOG_MAX_SHEET_ROW = 600;
+    // Publication ends at the non-catalog accessory section, not a row number.
     const DRIVE_IMAGE_RESOLVER_URL = "https://script.google.com/macros/s/AKfycbyiHxpOvwkEOTl7UtfmIXZS5VbpEP9q2lBUDpBjqrJrQBd3hUtNzhvAgeRBZBAIFy6N/exec";
     const ICLUB_CONTACT = {
       whatsapp: "5491125003057",
@@ -3023,8 +3023,8 @@
     function batteryPriceTierFromTitle(title) {
       const text = normalize(title);
       if (!text.includes("stock iphone") || !text.includes("bateria")) return "";
-      if (text.includes("100")) return "battery_100";
-      if (text.includes("-99") || text.includes("menos") || text.includes("menor")) return "battery_under_99";
+      if (/bateria\s+100\s*%?$/.test(text)) return "battery_100";
+      if (/bateria\s+-[1-9][0-9]?\s*%$/.test(text) || text.includes("menos") || text.includes("menor")) return "battery_under_99";
       return "";
     }
 
@@ -3063,7 +3063,7 @@
 
     function batteryActualLabel(product) {
       const battery = String(product.battery || "").replace(/\s+/g, " ").trim();
-      if (!battery || normalize(battery) === "actual") return "Actual";
+      if (!battery || normalize(battery) === "actual") return "Batería a confirmar";
       return /%|\d/.test(battery) ? `${battery} actual` : battery;
     }
 
@@ -3088,6 +3088,8 @@
             priceList: product.priceList,
             cash: product.cash,
             transfer: product.transfer,
+            six: product.six,
+            three: product.three,
           },
           new100: {
             label: "100% nueva",
@@ -3095,6 +3097,8 @@
             priceList: reference.priceList,
             cash: reference.cash,
             transfer: reference.transfer,
+            six: reference.six,
+            three: reference.three,
             referenceRow: reference.raw.__rowNumber,
           },
         };
@@ -3111,7 +3115,12 @@
 
     function batteryDisplayProduct(product) {
       const selected = selectedBatteryOption(product);
-      if (selected !== "new100" || !product.batteryPricing?.new100) return product;
+      if (selected !== "new100" || !product.batteryPricing?.new100) {
+        if (product.category === "iPhone" && isUsed(product) && !String(product.battery || "").trim()) {
+          return { ...product, battery: "A confirmar" };
+        }
+        return product;
+      }
       const reference = product.batteryPricing.new100;
       return {
         ...product,
@@ -3119,6 +3128,8 @@
         priceList: reference.priceList,
         cash: reference.cash,
         transfer: reference.transfer,
+        six: reference.six,
+        three: reference.three,
       };
     }
 
@@ -3241,7 +3252,7 @@
 
     function cellText(row, index) {
       const cell = row?.c?.[index];
-      return cell ? String(cell.f || cell.v || "").trim() : "";
+      return cell ? String(cell.f || (cell.v ?? "")).trim() : "";
     }
 
     function headerIndex(table) {
@@ -3296,49 +3307,124 @@
       return map;
     }
 
+    // Only named commercial sections can admit rows. Unknown headings close admission.
+    function publicationSection(label) {
+      const text = normalize(label);
+      if (/\b(interno|internos|administrativo|administrativos|costos|objetivos|margenes)\b/.test(text)) return null;
+      const sections = {
+        "iphone new": "iphone_new", "iphone": "iphone_new",
+        "iphone semi nuevos": "iphone_used", "stock iphone eco canje": "iphone_used",
+        "airpods": "airpods", "airpods original": "airpods",
+        "apple watch": "watch", "apple watch original": "watch",
+        "ipad": "ipad", "keyboard y magic keyboard ipad": "keyboard",
+        "apple pencil": "pencil", "apple pencil original": "pencil",
+        "macbook": "mac", "cargador para macbook": "mac_power", "cargador macbook": "mac_power",
+        "magic mouse": "mouse", "airtag": "airtag",
+        "batery pack original": "battery_pack",
+        "cable carga magsafe": "magsafe", "apple vision pro": "vision",
+      };
+      if (sections[text]) return { id: sections[text], label: text, batteryTier: "", batteryModel: "" };
+      // A declared family of battery-price headers, not a list of individual iPhone models.
+      if (/^stock iphone (?:[0-9]+(?: [a-z0-9]+){0,3}|se(?: [0-9]+)?) - bateria (?:100\s*%|-(?:[1-9][0-9]?)\s*%)$/.test(text)) {
+        return { id: "iphone_used", label: text, batteryTier: batteryPriceTierFromTitle(label), batteryModel: batteryPriceModelFromTitle(label) };
+      }
+      return null;
+    }
+
+    function publicationFamilyMatches(section, model) {
+      const text = normalize(model);
+      const patterns = {
+        iphone_new: /^iphone\s+(?:[0-9]|se\b)/, iphone_used: /^iphone\s+(?:[0-9]|se\b)/,
+        airpods: /^airpods\b/, watch: /^(?:apple watch\b|serie\s+(?:[0-9]+|ultra)\b)/,
+        ipad: /^(?:new\s+)?ipad\b/, keyboard: /^(?:smart|magic) keyboard\b.*\bipad\b/,
+        pencil: /^apple pencil\b/, mac: /^(?:mack?book|imac|mac mini|mac studio)\b/,
+        mac_power: /^magsafe\b/, mouse: /^magic mouse\b/, airtag: /^airtag\b/,
+        battery_pack: /^(?:battery|batery) pack\b/, magsafe: /^magsafe\b/,
+        vision: /^apple vision pro\b/,
+      };
+      return Boolean(patterns[section]?.test(text));
+    }
+
+    function validPublicationPrice(value) {
+      const text = String(value || "").trim();
+      if (!text) return true; // Optional modalities remain optional.
+      return /^(?:(?:USD|ARS|USDT|\$)\s*)?[0-9][0-9.,\s]*$/i.test(text) && parseNumber(text) > 0;
+    }
+
+    function validPublicationAvailability(value) {
+      const text = normalize(value);
+      if (!text || ["si", "yes", "true", "ok", "disponible", "no", "false", "falso", "sin", "n/a", "na", "-"].includes(text)) return true;
+      return /^[0-9]+$/.test(text) && Number.isSafeInteger(Number(text));
+    }
+
+    function authorizedCatalogRows(rows) {
+      let section = null;
+      const accepted = [];
+      const diagnostics = [];
+      const record = (row, reason) => diagnostics.push({ row: row.__rowNumber, section: section?.id || null, reason });
+      for (const row of rows) {
+        const model = String(row.model || "").trim();
+        const promo = String(row.promotion || "").trim();
+        const hasAnyValue = FIXED_COLUMNS.some((field) => String(row[field] || "").trim());
+        if (!hasAnyValue) { record(row, "blank_row"); continue; }
+        const tableHeader = normalize(row.link_info) === "link info"
+          || normalize(row.photo_video) === "link fotos"
+          || normalize(promo) === "promo / oferta";
+        const payload = ["capacity", "color", "condition", "battery", "stock", "stock_24hs", "stock_provider", "list_price", "cash_price", "transfer_price", "installment_6", "installment_3"]
+          .some((field) => String(row[field] || "").trim());
+        if (tableHeader || (!payload && (model || promo))) {
+          const label = tableHeader ? model : (promo || model);
+          const declared = publicationSection(label);
+          if (tableHeader && normalize(label) === "equipos" && ["ipad", "keyboard"].includes(section?.id)) {
+            record(row, "column_header_in_authorized_section");
+            continue;
+          }
+          section = declared;
+          record(row, declared ? "authorized_section_header" : "excluded_or_unknown_header");
+          continue;
+        }
+        if (!section) { record(row, "outside_authorized_section"); continue; }
+        if (!model) { record(row, "missing_model"); continue; }
+        if (!publicationFamilyMatches(section.id, model)) {
+          record(row, "model_not_in_section");
+          // A label with no recognizable product family must not lend its section to following rows.
+          if (!model.match(/^(?:iphone|ipad|new ipad|airpods|apple|serie|smart|magic|mac|mack|magsafe|batery|battery)/i)) section = null;
+          continue;
+        }
+        const prices = [row.list_price, row.cash_price, row.transfer_price, row.installment_6, row.installment_3];
+        if (!prices.every(validPublicationPrice) || !(parseNumber(row.cash_price) > 0 || parseNumber(row.list_price) > 0)) {
+          record(row, "invalid_or_missing_public_price"); continue;
+        }
+        if (![row.stock, row.stock_24hs, row.stock_provider].every(validPublicationAvailability)) {
+          record(row, "invalid_availability"); continue;
+        }
+        const product = { model, title: model, category: inferCategory(model), condition: row.condition, catalogBlock: section.label };
+        if (!isRealProductRow(row) || !isCatalogEligible(product) || isWithdrawnAaaDevice(product)) {
+          record(row, "existing_commercial_exclusion"); continue;
+        }
+        accepted.push({ ...row, __publicationSection: section.id, __catalogBlock: section.label,
+          __batteryPriceBlock: section.batteryTier ? section.label : "",
+          __batteryPriceTier: section.batteryTier, __batteryPriceModel: section.batteryModel });
+        record(row, "accepted_commercial_row");
+      }
+      return { rows: accepted, diagnostics };
+    }
+
+    let publicationDiagnostics = [];
+
     function tableToRows(table) {
       const columnMap = sheetColumnMap(table);
-      let currentCatalogBlock = "";
-      let currentBatteryPriceBlock = "";
-      let currentBatteryPriceTier = "";
-      let currentBatteryPriceModel = "";
-      return table.rows
-        .map((row, rowIndex) => {
-          const rowValues = Array.from({ length: Math.max(24, row?.c?.length || 0) }, (_, index) => cellText(row, index));
-          const modelCell = cellText(row, columnMap.model);
-          const promotionCell = cellText(row, columnMap.promotion);
-          const isSectionHeading = !cellText(row, columnMap.link_info)
-            && !cellText(row, columnMap.photo_video)
-            && !cellText(row, columnMap.capacity)
-            && !cellText(row, columnMap.color)
-            && !cellText(row, columnMap.condition)
-            && !cellText(row, columnMap.stock)
-            && !cellText(row, columnMap.stock_24hs)
-            && !cellText(row, columnMap.stock_provider)
-            && !cellText(row, columnMap.cash_price)
-            && (promotionCell || modelCell);
-          if (isSectionHeading) {
-            currentCatalogBlock = promotionCell || modelCell;
-          }
-          const batteryHeading = rowValues.find((value) => batteryPriceTierFromTitle(value));
-          if (batteryHeading) {
-            currentBatteryPriceBlock = batteryHeading;
-            currentBatteryPriceTier = batteryPriceTierFromTitle(batteryHeading);
-            currentBatteryPriceModel = batteryPriceModelFromTitle(batteryHeading);
-          }
-          const item = { __rowNumber: rowIndex + 1 };
-          FIXED_COLUMNS.forEach((field) => {
-            item[field] = cellText(row, columnMap[field]);
-          });
-          item.__columnMap = columnMap;
-          item.__batteryPriceBlock = currentBatteryPriceBlock;
-          item.__batteryPriceTier = currentBatteryPriceTier;
-          item.__batteryPriceModel = currentBatteryPriceModel;
-          item.__catalogBlock = currentCatalogBlock;
-          return item;
-        })
-        .filter((row) => row.__rowNumber <= CATALOG_MAX_SHEET_ROW)
-        .filter(isRealProductRow);
+      const rows = table.rows.map((sourceRow, index) => {
+        const row = { __rowNumber: index + 1, __columnMap: columnMap };
+        FIXED_COLUMNS.forEach((field) => { row[field] = cellText(sourceRow, columnMap[field]); });
+        return row;
+      });
+      const result = authorizedCatalogRows(rows);
+      publicationDiagnostics = result.diagnostics;
+      const counts = {};
+      result.diagnostics.forEach(({ reason }) => { counts[reason] = (counts[reason] || 0) + 1; });
+      console.info("Auditoria de publicación del catálogo", counts); // No values, names, notes or internal content.
+      return result.rows;
     }
 
     function isRealProductRow(row) {
@@ -3529,6 +3615,7 @@
         product.transfer ? 10 : 0,
         product.color ? 4 : 0,
         product.promotion ? 2 : 0,
+        product.category === "iPhone" && isUsed(product) && String(product.battery || "").trim() ? 1 : 0,
       ].reduce((sum, value) => sum + value, 0);
     }
 
@@ -3995,7 +4082,7 @@
             <div class="payment-list">
               ${priceTemplate("Transferencia", displayProduct.transfer)}
               ${priceTemplate("Precio de lista", displayProduct.priceList)}
-              ${financingTemplate(product.six)}
+              ${financingTemplate(displayProduct.six)}
             </div>
             <div class="card-actions">
               <button class="reserve-button" type="button" data-reserve-id="${escapeAttr(product.id)}">Reservar equipo</button>
@@ -4004,7 +4091,7 @@
               </button>
             </div>
             <div class="internal">
-              ${product.notes ? `<div><strong>Notas:</strong> ${escapeHtml(product.notes)}</div>` : ""}
+
             </div>
           </div>
         </article>
@@ -4151,10 +4238,10 @@
           displayListPrice: formatMoney(displayProduct.priceList),
           displayListPriceLine: priceWithArs(displayProduct.priceList),
           detail: "PROMO 6 CUOTAS SIN INTERÉS",
-          price: product.six,
-          displayPrice: formatMoney(product.six),
-          displayArs: arsEquivalent(product.six),
-          displayPriceLine: priceWithArs(product.six),
+          price: displayProduct.six,
+          displayPrice: formatMoney(displayProduct.six),
+          displayArs: arsEquivalent(displayProduct.six),
+          displayPriceLine: priceWithArs(displayProduct.six),
         },
       ];
     }
