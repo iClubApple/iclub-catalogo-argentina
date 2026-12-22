@@ -23,13 +23,776 @@
     { id: 'iphone-11-pro', label: 'iPhone 11 Pro', generation: '11' }
   ];
   const families = { 'iphone-13': ['Batería', 'Pantalla', 'Tapa trasera', 'Vidrio de cámara trasera', 'Cámara frontal', 'Cámara trasera'], 'iphone-11-pro': ['Batería'] };
-  const consultationModels = ["iPhone 11", "iPhone 11 Pro", "iPhone 11 Pro Max", "iPhone 12", "iPhone 12 Pro", "iPhone 12 Pro Max", "iPhone 12 mini", "iPhone 13", "iPhone 13 Pro", "iPhone 13 Pro Max", "iPhone 13 mini", "iPhone 14", "iPhone 14 Plus", "iPhone 14 Pro", "iPhone 14 Pro Max", "iPhone 15", "iPhone 15 Plus", "iPhone 15 Pro", "iPhone 15 Pro Max", "iPhone 16", "iPhone 16 Plus", "iPhone 16 Pro", "iPhone 16 Pro Max", "iPhone 16e", "iPhone 17", "iPhone 17 AIR", "iPhone 17 Pro", "iPhone 17 Pro Max", "iPhone 17e", "iPhone 6", "iPhone 6 Plus", "iPhone 6S", "iPhone 6S Plus", "iPhone 7", "iPhone 7 Plus", "iPhone 8", "iPhone 8 Plus", "iPhone SE 2020", "iPhone X", "iPhone XR", "iPhone XS", "iPhone XS Max"];
+  const consultationModels = ["iPhone SE 2022", "iPhone 11", "iPhone 11 Pro", "iPhone 11 Pro Max", "iPhone 12", "iPhone 12 Pro", "iPhone 12 Pro Max", "iPhone 12 mini", "iPhone 13", "iPhone 13 Pro", "iPhone 13 Pro Max", "iPhone 13 mini", "iPhone 14", "iPhone 14 Plus", "iPhone 14 Pro", "iPhone 14 Pro Max", "iPhone 15", "iPhone 15 Plus", "iPhone 15 Pro", "iPhone 15 Pro Max", "iPhone 16", "iPhone 16 Plus", "iPhone 16 Pro", "iPhone 16 Pro Max", "iPhone 16e", "iPhone 17", "iPhone 17 AIR", "iPhone 17 Pro", "iPhone 17 Pro Max", "iPhone 17e", "iPhone 6", "iPhone 6 Plus", "iPhone 6S", "iPhone 6S Plus", "iPhone 7", "iPhone 7 Plus", "iPhone 8", "iPhone 8 Plus", "iPhone SE 2020", "iPhone X", "iPhone XR", "iPhone XS", "iPhone XS Max"];
   const consultationFamilies = ['Conector de carga', 'Audio y micrófonos', 'Botones físicos', 'Sensores y controles'];
   for (const label of consultationModels) {
     if (models.some(model => model.label === label)) continue;
     models.push({ id: label.toLowerCase().replaceAll(' ', '-'), label, generation: label.split(' ')[1].replace(/^(16|17)e$/, '$1') });
   }
+  const ampliacionRapida = {
+  "B6G": [
+    "iphone-6",
+    "Batería",
+    "battery-standard"
+  ],
+  "B6GP": [
+    "iphone-6-plus",
+    "Batería",
+    "battery-standard"
+  ],
+  "B6S": [
+    "iphone-6s",
+    "Batería",
+    "battery-standard"
+  ],
+  "B6SP": [
+    "iphone-6s-plus",
+    "Batería",
+    "battery-standard"
+  ],
+  "B7G": [
+    "iphone-7",
+    "Batería",
+    "battery-standard"
+  ],
+  "B7GP": [
+    "iphone-7-plus",
+    "Batería",
+    "battery-standard"
+  ],
+  "B8": [
+    "iphone-8",
+    "Batería",
+    "battery-standard"
+  ],
+  "B8P": [
+    "iphone-8-plus",
+    "Batería",
+    "battery-standard"
+  ],
+  "BX": [
+    "iphone-x",
+    "Batería",
+    "battery-standard"
+  ],
+  "BSE": [
+    "iphone-se-2020",
+    "Batería",
+    "no-condition"
+  ],
+  "BSE2": [
+    "iphone-se-2022",
+    "Batería",
+    "no-condition"
+  ],
+  "BXR": [
+    "iphone-xr",
+    "Batería",
+    "no-condition"
+  ],
+  "BXS": [
+    "iphone-xs",
+    "Batería",
+    "no-condition"
+  ],
+  "BXSM": [
+    "iphone-xs-max",
+    "Batería",
+    "no-condition"
+  ],
+  "B11": [
+    "iphone-11",
+    "Batería",
+    "no-condition"
+  ],
+  "B11P": [
+    "iphone-11-pro",
+    "Batería",
+    "no-condition"
+  ],
+  "B11PM": [
+    "iphone-11-pro-max",
+    "Batería",
+    "no-condition"
+  ],
+  "B12M": [
+    "iphone-12-mini",
+    "Batería",
+    "no-condition"
+  ],
+  "B1212P": [
+    "iphone-12",
+    "Batería",
+    "no-condition"
+  ],
+  "B1212P-12PRO": [
+    "iphone-12-pro",
+    "Batería",
+    "no-condition"
+  ],
+  "B12PM": [
+    "iphone-12-pro-max",
+    "Batería",
+    "no-condition"
+  ],
+  "B14": [
+    "iphone-14",
+    "Batería",
+    "no-condition"
+  ],
+  "B14PL": [
+    "iphone-14-plus",
+    "Batería",
+    "no-condition"
+  ],
+  "B14P": [
+    "iphone-14-pro",
+    "Batería",
+    "no-condition"
+  ],
+  "B14PM": [
+    "iphone-14-pro-max",
+    "Batería",
+    "no-condition"
+  ],
+  "B15": [
+    "iphone-15",
+    "Batería",
+    "no-condition"
+  ],
+  "B15PL": [
+    "iphone-15-plus",
+    "Batería",
+    "no-condition"
+  ],
+  "B15P": [
+    "iphone-15-pro",
+    "Batería",
+    "no-condition"
+  ],
+  "B15PM": [
+    "iphone-15-pro-max",
+    "Batería",
+    "no-condition"
+  ],
+  "B16": [
+    "iphone-16",
+    "Batería",
+    "no-condition"
+  ],
+  "B16PL": [
+    "iphone-16-plus",
+    "Batería",
+    "no-condition"
+  ],
+  "B16P": [
+    "iphone-16-pro",
+    "Batería",
+    "no-condition"
+  ],
+  "B16PM": [
+    "iphone-16-pro-max",
+    "Batería",
+    "no-condition"
+  ],
+  "BCORESE": [
+    "iphone-se-2020",
+    "Batería",
+    "condition"
+  ],
+  "BCORESE2": [
+    "iphone-se-2022",
+    "Batería",
+    "condition"
+  ],
+  "BCOREXR": [
+    "iphone-xr",
+    "Batería",
+    "condition"
+  ],
+  "BCOREXS": [
+    "iphone-xs",
+    "Batería",
+    "condition"
+  ],
+  "BCOREXSM": [
+    "iphone-xs-max",
+    "Batería",
+    "condition"
+  ],
+  "BCORE11": [
+    "iphone-11",
+    "Batería",
+    "condition"
+  ],
+  "BCORE11P": [
+    "iphone-11-pro",
+    "Batería",
+    "condition"
+  ],
+  "BCORE11PM": [
+    "iphone-11-pro-max",
+    "Batería",
+    "condition"
+  ],
+  "BCORE12M": [
+    "iphone-12-mini",
+    "Batería",
+    "condition"
+  ],
+  "BCORE1212P": [
+    "iphone-12",
+    "Batería",
+    "condition"
+  ],
+  "BCORE1212P-12PRO": [
+    "iphone-12-pro",
+    "Batería",
+    "condition"
+  ],
+  "BCOREF12PM": [
+    "iphone-12-pro-max",
+    "Batería",
+    "condition"
+  ],
+  "BCORE14": [
+    "iphone-14",
+    "Batería",
+    "condition"
+  ],
+  "BCORE14PL": [
+    "iphone-14-plus",
+    "Batería",
+    "condition"
+  ],
+  "BCORE14P": [
+    "iphone-14-pro",
+    "Batería",
+    "condition"
+  ],
+  "BCORE14PM": [
+    "iphone-14-pro-max",
+    "Batería",
+    "condition"
+  ],
+  "BCORE15": [
+    "iphone-15",
+    "Batería",
+    "condition"
+  ],
+  "BCORE15PL": [
+    "iphone-15-plus",
+    "Batería",
+    "condition"
+  ],
+  "BCORE15P": [
+    "iphone-15-pro",
+    "Batería",
+    "condition"
+  ],
+  "BCORE15PM": [
+    "iphone-15-pro-max",
+    "Batería",
+    "condition"
+  ],
+  "BCORE16": [
+    "iphone-16",
+    "Batería",
+    "condition"
+  ],
+  "BCORE16PL": [
+    "iphone-16-plus",
+    "Batería",
+    "condition"
+  ],
+  "BCORE16P": [
+    "iphone-16-pro",
+    "Batería",
+    "condition"
+  ],
+  "BCORE16PM": [
+    "iphone-16-pro-max",
+    "Batería",
+    "condition"
+  ],
+  "M6GB": [
+    "iphone-6",
+    "Pantalla",
+    "without-ic"
+  ],
+  "M6GW": [
+    "iphone-6",
+    "Pantalla",
+    "without-ic"
+  ],
+  "M6SW": [
+    "iphone-6s",
+    "Pantalla",
+    "without-ic"
+  ],
+  "M6SB": [
+    "iphone-6s",
+    "Pantalla",
+    "without-ic"
+  ],
+  "M6GPW": [
+    "iphone-6-plus",
+    "Pantalla",
+    "without-ic"
+  ],
+  "M6GPB": [
+    "iphone-6-plus",
+    "Pantalla",
+    "without-ic"
+  ],
+  "M6SPB": [
+    "iphone-6s-plus",
+    "Pantalla",
+    "without-ic"
+  ],
+  "M6SPW": [
+    "iphone-6s-plus",
+    "Pantalla",
+    "without-ic"
+  ],
+  "M7GB": [
+    "iphone-7",
+    "Pantalla",
+    "without-ic"
+  ],
+  "M7GW": [
+    "iphone-7",
+    "Pantalla",
+    "without-ic"
+  ],
+  "M7GPB": [
+    "iphone-7-plus",
+    "Pantalla",
+    "without-ic"
+  ],
+  "M7GPW": [
+    "iphone-7-plus",
+    "Pantalla",
+    "without-ic"
+  ],
+  "M8PB": [
+    "iphone-8-plus",
+    "Pantalla",
+    "without-ic"
+  ],
+  "M8PW": [
+    "iphone-8-plus",
+    "Pantalla",
+    "without-ic"
+  ],
+  "MX": [
+    "iphone-x",
+    "Pantalla",
+    "without-ic"
+  ],
+  "MXR": [
+    "iphone-xr",
+    "Pantalla",
+    "without-ic"
+  ],
+  "MXS": [
+    "iphone-xs",
+    "Pantalla",
+    "without-ic"
+  ],
+  "MXSM": [
+    "iphone-xs-max",
+    "Pantalla",
+    "without-ic"
+  ],
+  "M11": [
+    "iphone-11",
+    "Pantalla",
+    "without-ic"
+  ],
+  "M11P": [
+    "iphone-11-pro",
+    "Pantalla",
+    "without-ic"
+  ],
+  "M11PM": [
+    "iphone-11-pro-max",
+    "Pantalla",
+    "without-ic"
+  ],
+  "M12MINI": [
+    "iphone-12-mini",
+    "Pantalla",
+    "without-ic"
+  ],
+  "M1212P": [
+    "iphone-12",
+    "Pantalla",
+    "without-ic"
+  ],
+  "M1212P-12PRO": [
+    "iphone-12-pro",
+    "Pantalla",
+    "without-ic"
+  ],
+  "M12PM": [
+    "iphone-12-pro-max",
+    "Pantalla",
+    "without-ic"
+  ],
+  "M14": [
+    "iphone-14",
+    "Pantalla",
+    "without-ic"
+  ],
+  "M14PL": [
+    "iphone-14-plus",
+    "Pantalla",
+    "without-ic"
+  ],
+  "M14P": [
+    "iphone-14-pro",
+    "Pantalla",
+    "without-ic"
+  ],
+  "M14PM": [
+    "iphone-14-pro-max",
+    "Pantalla",
+    "without-ic"
+  ],
+  "M15": [
+    "iphone-15",
+    "Pantalla",
+    "without-ic"
+  ],
+  "M15PM": [
+    "iphone-15-pro-max",
+    "Pantalla",
+    "without-ic"
+  ],
+  "M16": [
+    "iphone-16",
+    "Pantalla",
+    "without-ic"
+  ],
+  "M16E": [
+    "iphone-16e",
+    "Pantalla",
+    "without-ic"
+  ],
+  "M16PM": [
+    "iphone-16-pro-max",
+    "Pantalla",
+    "without-ic"
+  ],
+  "M17": [
+    "iphone-17",
+    "Pantalla",
+    "without-ic"
+  ],
+  "M17E": [
+    "iphone-17e",
+    "Pantalla",
+    "without-ic"
+  ],
+  "M17AIR": [
+    "iphone-17-air",
+    "Pantalla",
+    "without-ic"
+  ],
+  "M17P": [
+    "iphone-17-pro",
+    "Pantalla",
+    "without-ic"
+  ],
+  "M17PM": [
+    "iphone-17-pro-max",
+    "Pantalla",
+    "without-ic"
+  ],
+  "M11PIC": [
+    "iphone-11-pro",
+    "Pantalla",
+    "with-ic"
+  ],
+  "M11PMIC": [
+    "iphone-11-pro-max",
+    "Pantalla",
+    "with-ic"
+  ],
+  "M12MINIIC": [
+    "iphone-12-mini",
+    "Pantalla",
+    "with-ic"
+  ],
+  "M1212PIC": [
+    "iphone-12",
+    "Pantalla",
+    "with-ic"
+  ],
+  "M1212PIC-12PRO": [
+    "iphone-12-pro",
+    "Pantalla",
+    "with-ic"
+  ],
+  "M12PMIC": [
+    "iphone-12-pro-max",
+    "Pantalla",
+    "with-ic"
+  ],
+  "M14IC": [
+    "iphone-14",
+    "Pantalla",
+    "with-ic"
+  ],
+  "M14PLIC": [
+    "iphone-14-plus",
+    "Pantalla",
+    "with-ic"
+  ],
+  "M14PIC": [
+    "iphone-14-pro",
+    "Pantalla",
+    "with-ic"
+  ],
+  "M14PMIC": [
+    "iphone-14-pro-max",
+    "Pantalla",
+    "with-ic"
+  ],
+  "M15IC": [
+    "iphone-15",
+    "Pantalla",
+    "with-ic"
+  ],
+  "M15PLIC": [
+    "iphone-15-plus",
+    "Pantalla",
+    "with-ic"
+  ],
+  "M15PIC": [
+    "iphone-15-pro",
+    "Pantalla",
+    "with-ic"
+  ],
+  "M15PMIC": [
+    "iphone-15-pro-max",
+    "Pantalla",
+    "with-ic"
+  ],
+  "M16IC": [
+    "iphone-16",
+    "Pantalla",
+    "with-ic"
+  ],
+  "M16EIC": [
+    "iphone-16e",
+    "Pantalla",
+    "with-ic"
+  ],
+  "M16PLIC": [
+    "iphone-16-plus",
+    "Pantalla",
+    "with-ic"
+  ],
+  "M16PIC": [
+    "iphone-16-pro",
+    "Pantalla",
+    "with-ic"
+  ],
+  "M16PMIC": [
+    "iphone-16-pro-max",
+    "Pantalla",
+    "with-ic"
+  ],
+  "M17IC": [
+    "iphone-17",
+    "Pantalla",
+    "with-ic"
+  ],
+  "M17EIC": [
+    "iphone-17e",
+    "Pantalla",
+    "with-ic"
+  ],
+  "M17AIRIC": [
+    "iphone-17-air",
+    "Pantalla",
+    "with-ic"
+  ],
+  "M17PIC": [
+    "iphone-17-pro",
+    "Pantalla",
+    "with-ic"
+  ],
+  "M17PMIC": [
+    "iphone-17-pro-max",
+    "Pantalla",
+    "with-ic"
+  ],
+  "T8": [
+    "iphone-8",
+    "Tapa trasera",
+    "rear-glass"
+  ],
+  "T8+": [
+    "iphone-8-plus",
+    "Tapa trasera",
+    "rear-glass"
+  ],
+  "TX": [
+    "iphone-x",
+    "Tapa trasera",
+    "rear-glass"
+  ],
+  "TXR": [
+    "iphone-xr",
+    "Tapa trasera",
+    "rear-glass"
+  ],
+  "TXS": [
+    "iphone-xs",
+    "Tapa trasera",
+    "rear-glass"
+  ],
+  "TXS+": [
+    "iphone-xs-max",
+    "Tapa trasera",
+    "rear-glass"
+  ],
+  "T11": [
+    "iphone-11",
+    "Tapa trasera",
+    "rear-glass"
+  ],
+  "T11PRO": [
+    "iphone-11-pro",
+    "Tapa trasera",
+    "rear-glass"
+  ],
+  "T11PRO+": [
+    "iphone-11-pro-max",
+    "Tapa trasera",
+    "rear-glass"
+  ],
+  "T12MINI": [
+    "iphone-12-mini",
+    "Tapa trasera",
+    "rear-glass"
+  ],
+  "T12": [
+    "iphone-12",
+    "Tapa trasera",
+    "rear-glass"
+  ],
+  "T12PRO": [
+    "iphone-12-pro",
+    "Tapa trasera",
+    "rear-glass"
+  ],
+  "T12PRO+": [
+    "iphone-12-pro-max",
+    "Tapa trasera",
+    "rear-glass"
+  ],
+  "T13MINI": [
+    "iphone-13-mini",
+    "Tapa trasera",
+    "rear-glass"
+  ],
+  "T13PRO": [
+    "iphone-13-pro",
+    "Tapa trasera",
+    "rear-glass"
+  ],
+  "T13PRO+": [
+    "iphone-13-pro-max",
+    "Tapa trasera",
+    "rear-glass"
+  ],
+  "T14": [
+    "iphone-14",
+    "Tapa trasera",
+    "rear-glass"
+  ],
+  "T14PLUS": [
+    "iphone-14-plus",
+    "Tapa trasera",
+    "rear-glass"
+  ],
+  "T14PRO": [
+    "iphone-14-pro",
+    "Tapa trasera",
+    "rear-glass"
+  ],
+  "T14PRO+": [
+    "iphone-14-pro-max",
+    "Tapa trasera",
+    "rear-glass"
+  ],
+  "T15": [
+    "iphone-15",
+    "Tapa trasera",
+    "rear-glass"
+  ],
+  "T15PLUS": [
+    "iphone-15-plus",
+    "Tapa trasera",
+    "rear-glass"
+  ],
+  "T15PRO": [
+    "iphone-15-pro",
+    "Tapa trasera",
+    "rear-glass"
+  ],
+  "T15PRO+": [
+    "iphone-15-pro-max",
+    "Tapa trasera",
+    "rear-glass"
+  ],
+  "T16": [
+    "iphone-16",
+    "Tapa trasera",
+    "rear-glass"
+  ],
+  "T16PLUS": [
+    "iphone-16-plus",
+    "Tapa trasera",
+    "rear-glass"
+  ],
+  "T16PRO": [
+    "iphone-16-pro",
+    "Tapa trasera",
+    "rear-glass"
+  ],
+  "T16PRO+": [
+    "iphone-16-pro-max",
+    "Tapa trasera",
+    "rear-glass"
+  ],
+  "T17": [
+    "iphone-17",
+    "Tapa trasera",
+    "rear-glass"
+  ],
+  "T17AIR": [
+    "iphone-17-air",
+    "Tapa trasera",
+    "rear-glass"
+  ],
+  "T17PRO": [
+    "iphone-17-pro",
+    "Tapa trasera",
+    "rear-glass"
+  ],
+  "T17PRO+": [
+    "iphone-17-pro-max",
+    "Tapa trasera",
+    "rear-glass"
+  ]
+};
   const approvedPairs = {
+    ...ampliacionRapida,
     B13: ['iphone-13', 'Batería', 'no-condition'],
     BCORE13: ['iphone-13', 'Batería', 'condition'],
     M13: ['iphone-13', 'Pantalla', 'without-ic'],
@@ -215,7 +978,8 @@
     const { validatedAt, generatedAt, approvedAt, updatedAt, expiresAt } = snapshot;
     return { validatedAt, generatedAt, approvedAt, updatedAt, expiresAt };
   };
-  const api = { commercialValidity, models, families, config, validate, load, services, modalities, expiresAt, validityMs, advisorNotice, controlKey, version: '081-local' };
+  const quickServices = services;
+  const api = { commercialValidity, models, families, config, validate, load, quickServices, services: () => services().filter(s=>!Object.hasOwn(ampliacionRapida,s.code)), modalities, expiresAt, validityMs, advisorNotice, controlKey, version: '081-local' };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.RepairData = api;
 })(typeof window === 'undefined' ? globalThis : window);

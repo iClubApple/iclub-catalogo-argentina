@@ -95,7 +95,7 @@ function result(){let c=C.classify(state);const noticeText=C.diagnosticNotice(st
 function summaryText(){
  return mode==='quick'?Q.summary(state):C.summary(state);
 }
-function summaryControls(){return `<details open><summary>Vista previa del mensaje</summary><label class="hint" for="message">Resumen preparado</label><textarea id="message" class="summary" readonly>${esc(summaryText())}</textarea></details><div class="summary-actions"><button id="copy" type="button">Copiar resumen</button><button id="selectText" class="secondary" type="button">Seleccionar texto</button> <a id="whatsappSummary" href="${technicalWhatsapp}" target="_blank" rel="noopener noreferrer">Abrir WhatsApp Servicio Técnico</a></div><p class="hint">Copiar solo guarda este texto en tu portapapeles. No se abre WhatsApp.</p>`;}
+function summaryControls(rapida=false){return `<details open><summary>Vista previa del mensaje</summary><label class="hint" for="message">Resumen preparado</label><textarea id="message" class="summary" readonly>${esc(summaryText())}</textarea></details><div class="summary-actions"><button id="copy" type="button">Copiar resumen</button><button id="selectText" class="secondary" type="button">Seleccionar texto</button> <a id="whatsappSummary" href="${technicalWhatsapp}${rapida ? '?text='+encodeURIComponent(summaryText()) : ''}" target="_blank" rel="noopener noreferrer">${rapida ? 'Consultar con un asesor' : 'Abrir WhatsApp Servicio Técnico'}</a></div><p class="hint">Copiar solo guarda este texto en tu portapapeles. No se abre WhatsApp.</p>`;}
 function modeSelector(){
  return '<h2 tabindex="-1">¿Cómo querés empezar?</h2><div class="choices modes">'+
   '<button id="modeQuick" class="secondary" type="button"><strong>Cotización rápida</strong><span>Conocé cuánto puede costar reparar tu iPhone, sin completar un diagnóstico previo.</span></button>'+
@@ -107,21 +107,10 @@ function quickResult(){
  if(estimate.kind==='unavailable'){
    out+='<p class="notice">No hay una tarifa autorizada vigente para esta selección. Consultá el precio actualizado con nuestro asesor.</p>';
  }else{
-   const {minimum,maximum,validity}=estimate;
-   if(estimate.kind==='range'){
-     out+=`<div class="comparisons"><article class="service"><h3>Desde ${esc(C.money(minimum.cash))}</h3><p>${esc(Q.describe(minimum))}</p></article>
-     <article class="service"><h3>Hasta ${esc(C.cardTotalLabel(maximum.list))}</h3><p>${esc(Q.describe(maximum))}</p></article></div>`;
-   }else{
-     out+=`<p class="notice">Referencia de una única modalidad autorizada. No constituye un rango completo.</p>
-     <p>${esc(Q.describe(minimum))} · Referencias de ${esc(C.money(minimum.cash))} y ${esc(C.cardTotalLabel(maximum.list))}.</p>`;
-   }
-   out+=`<h3>Medios de pago disponibles</h3><p>${Q.paymentMethods.join(' · ')}</p><p class="hint">${esc(Q.paymentNotice)}</p>
-   <p class="hint">${esc(Q.validityLabel(validity))}</p>`;
+   out+=`<article class="service" aria-label="Rango orientativo"><p><strong>${esc(Q.rango(estimate))}</strong></p></article>
+   <p class="notice">${esc(Q.disclaimer)}</p>`;
  }
- if(estimate.kind!=='unavailable')out+=`<div class="notice"><p>${esc(Q.disclaimer)}</p><p>${esc(Q.availability)}</p></div>`;
- out+=`<p>${esc(Q.conditions[state.problem])}</p>`;
- if(state.problem==='Pantalla')out+=`<p class="notice">${esc(Q.remanufacture)}</p>`;
- return out+`<button id="switchTechnical" type="button" class="secondary">Continuar con una consulta técnica</button>`+summaryControls();
+ return out+`<button id="switchTechnical" type="button" class="secondary">Continuar con una consulta técnica</button>`+summaryControls(true);
 }
 function renderQuick(){
  const content={
@@ -206,7 +195,7 @@ $('screen').addEventListener('click',async e=>{
  const summary=summaryText();
  $('message').value=summary;
  e.target.href=technicalWhatsapp+'?text='+encodeURIComponent(summary);
- setTimeout(()=>e.target.href=technicalWhatsapp,0);
+ if(mode!=='quick')setTimeout(()=>e.target.href=technicalWhatsapp,0);
  return;
 }if(e.target.id==='copy'){const summary=summaryText();$('message').value=summary;try{await navigator.clipboard.writeText(summary);$('feedback').textContent='Resumen copiado. No se envió ningún mensaje.';}catch{$('message').focus();$('message').select();$('feedback').textContent='El navegador no permitió copiar. El texto quedó seleccionado para copiar manualmente.';}}if(e.target.id==='selectText'){$('message').value=summaryText();$('message').focus();$('message').select();$('feedback').textContent='Texto seleccionado. Podés copiarlo manualmente.';}});
 $('next').addEventListener('click',()=>{
