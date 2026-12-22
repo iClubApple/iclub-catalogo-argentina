@@ -1960,6 +1960,28 @@
     @media (max-width: 560px) {
       .legal-footer-inner { padding: 24px 86px 104px 12px; }
     }
+
+    .trade-entry[aria-label="Servicios iClub"] {
+      margin-bottom: 16px;
+    }
+
+    .trade-entry[aria-label="Servicios iClub"] .trade-entry-copy {
+      min-height: 0;
+      grid-template-rows: 42px minmax(30px, auto) minmax(52px, auto) minmax(42px, 1fr) auto;
+      box-sizing: border-box;
+      min-width: 0;
+    }
+
+    .trade-entry[aria-label="Servicios iClub"] .trade-entry-button {
+      box-sizing: border-box;
+      white-space: normal;
+      text-align: center;
+      min-height: 56px;
+      padding: 8px 14px;
+      line-height: 1.25;
+      align-self: end;
+    }
+
   </style>
 </head>
 <body>
@@ -2048,7 +2070,7 @@
               <path d="m5.6 5.6 3.6 3.6m5.6 5.6 3.6 3.6m0-12.8-3.6 3.6m-5.6 5.6-3.6 3.6"></path>
             </svg>
           </div>
-          <span class="trade-entry-kicker">Ayuda y configuraci&oacute;n</span>
+          <span class="trade-entry-kicker">AYUDA Y CONFIGURACI&Oacute;N</span>
           <h2>Asistencia iClub</h2>
           <p>Te ayudamos con tus cuentas, contrase&ntilde;as, configuraci&oacute;n y consultas t&eacute;cnicas.</p>
           <a class="trade-entry-button" href="https://wa.me/5491135823994?text=Hola%20iClub%20%F0%9F%91%8B%20Necesito%20asistencia%20con%20mi%20equipo%20o%20mi%20cuenta%20de%20Apple." target="_blank" rel="noreferrer">
@@ -2070,17 +2092,10 @@
               <path d="M6 18.5V15h3.5"></path>
             </svg>
           </div>
-          <span class="trade-entry-kicker">Plan Canje</span>
-          <h2>Cambi&aacute; tu iPhone</h2>
+          <span class="trade-entry-kicker">PLAN CANJE</span>
+          <h2>Renov&aacute; tu equipo</h2>
           <p>Entreg&aacute; el tuyo y pag&aacute; solamente la diferencia.</p>
-          <button id="planCanjeOpen" class="trade-entry-button" type="button" onclick="window.iClubOpenPlanCanje?.()">
-            <span class="trade-entry-whatsapp" aria-hidden="true">
-              <svg viewBox="0 0 24 24">
-                <path d="M19.1 4.9A9.84 9.84 0 0 0 12.06 2C6.56 2 2.1 6.45 2.1 11.93c0 1.75.46 3.45 1.33 4.96L2 22l5.24-1.38a9.93 9.93 0 0 0 4.82 1.23h.01c5.49 0 9.96-4.45 9.96-9.93 0-2.65-1.04-5.14-2.93-7.02Zm-7.04 15.27h-.01a8.25 8.25 0 0 1-4.2-1.15l-.3-.18-3.11.82.83-3.03-.2-.31a8.19 8.19 0 0 1-1.26-4.38c0-4.55 3.7-8.25 8.26-8.25a8.2 8.2 0 0 1 5.83 2.42 8.16 8.16 0 0 1 2.42 5.82c0 4.55-3.71 8.24-8.26 8.24Z"></path>
-              </svg>
-            </span>
-            Cotizar mi iPhone
-          </button>
+          <button id="planCanjeOpen" class="trade-entry-button" type="button" onclick="window.iClubOpenPlanCanje?.()">Cotizar mi canje</button>
         </div>
 
         <div class="trade-entry-copy">
@@ -2089,18 +2104,10 @@
               <path d="M14.7 6.3a4 4 0 0 0-5 5l-5.2 5.2a2.1 2.1 0 0 0 3 3l5.2-5.2a4 4 0 0 0 5-5l-2.7 2.7-3-3 2.7-2.7Z"></path>
             </svg>
           </div>
-          <span class="trade-entry-kicker">Servicio t&eacute;cnico independiente</span>
+          <span class="trade-entry-kicker">SERVICIO T&Eacute;CNICO</span>
           <h2>Cotiz&aacute; tu reparaci&oacute;n</h2>
-          <p>Diagn&oacute;stico y reparaci&oacute;n de equipos, con atenci&oacute;n independiente de Apple Inc.</p>
-          <a class="trade-entry-button" href="/reparaciones/">
-            <span class="trade-entry-whatsapp" aria-hidden="true">
-              <svg viewBox="0 0 24 24">
-                <path d="M19.1 4.9A9.84 9.84 0 0 0 12.06 2C6.56 2 2.1 6.45 2.1 11.93c0 1.75.46 3.45 1.33 4.96L2 22l5.24-1.38a9.93 9.93 0 0 0 4.82 1.23h.01c5.49 0 9.96-4.45 9.96-9.93 0-2.65-1.04-5.14-2.93-7.02Zm-7.04 15.27h-.01a8.25 8.25 0 0 1-4.2-1.15l-.3-.18-3.11.82.83-3.03-.2-.31a8.19 8.19 0 0 1-1.26-4.38c0-4.55 3.7-8.25 8.26-8.25a8.2 8.2 0 0 1 5.83 2.42 8.16 8.16 0 0 1 2.42 5.82c0 4.55-3.71 8.24-8.26 8.24Z"></path>
-              </svg>
-            </span>
-            Cotizar mi reparaci&oacute;n
-          </a>
-          <p><button id="serviceOpen" class="trade-entry-button" type="button">Formulario de contacto</button></p>
+          <p>Diagn&oacute;stico y reparaci&oacute;n de equipos.</p>
+          <a id="repairQuoteOpen" class="trade-entry-button" href="/reparaciones/">Cotizar mi reparaci&oacute;n</a>
         </div>
       </section>
 
@@ -4385,7 +4392,7 @@
       if (location.hash === "#consulta-servicio-tecnico") {
         history.replaceState(history.state, "", location.pathname + location.search);
       }
-      $("serviceOpen").focus();
+      $("repairQuoteOpen").focus();
     }
 
     function serviceModelPlaceholder() {
@@ -4630,7 +4637,6 @@
 
     $("reload").addEventListener("click", init);
     initContactLinks();
-    $("serviceOpen").addEventListener("click", openServiceModal);
     function openServiceFromLink() {
       if (location.hash !== "#consulta-servicio-tecnico" ||
           $("serviceModal").classList.contains("show")) return;

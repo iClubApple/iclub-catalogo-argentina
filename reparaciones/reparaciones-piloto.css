@@ -11,3 +11,32 @@
 
 .modes button{display:grid;gap:6px;align-content:start;text-align:left}
 .modes button span{font-weight:400}
+
+.urgent-contact {
+  margin: 0 0 22px;
+  padding: 16px 18px;
+  border: 1px solid #30a66a;
+  border-radius: 14px;
+  background: #effbf3;
+}
+.urgent-contact p { margin: 0; }
+.urgent-contact p:last-child { color: #375543; font-size: 14px; }
+.urgent-contact-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-sizing: border-box;
+  max-width: 100%;
+  min-height: 44px;
+  margin: 10px 0;
+  padding: 9px 14px;
+  border-radius: 10px;
+  background: #087c43;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+.urgent-contact-link:hover { background: #066638; }
+.urgent-contact-link:focus-visible { outline: 3px solid #087c43; outline-offset: 3px; }
+.urgent-contact-link svg { flex: 0 0 auto; }
