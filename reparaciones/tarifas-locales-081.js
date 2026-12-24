@@ -29,7 +29,17 @@
     if (models.some(model => model.label === label)) continue;
     models.push({ id: label.toLowerCase().replaceAll(' ', '-'), label, generation: label.split(' ')[1].replace(/^(16|17)e$/, '$1') });
   }
+  // Compatibilidad de servicio compartido; conserva una tarifa por código y color.
+  // No incluye SE de primera generación ni cambia la cobertura actual de iPhone 8.
+  const sharedServiceModels = {
+    M8SEB: ['iphone-se-2020', 'iphone-se-2022'],
+    M8SEW: ['iphone-se-2020', 'iphone-se-2022'],
+    TSE: ['iphone-se-2020', 'iphone-se-2022']
+  };
   const ampliacionRapida = {
+  TSE: ['iphone-se-2020', 'Tapa trasera', 'rear-glass'],
+  M8SEB: ['iphone-se-2020', 'Pantalla', 'without-ic'],
+  M8SEW: ['iphone-se-2020', 'Pantalla', 'without-ic'],
   "B6G": [
     "iphone-6",
     "Batería",
@@ -854,7 +864,7 @@
       codes.add(row.code);
       if (row.authorization !== 'approved' || ![row.list, row.transfer, row.cash].every(cents)) continue;
       services.push({
-        id: row.code, code: row.code, models: [row.model], family, variant,
+        id: row.code, code: row.code, models: [...(sharedServiceModels[row.code] || [row.model])], family, variant,
         label: row.label, description: row.description, warning: row.warning,
         approvedByDirection: true, referenceEligible: true,
         list: row.list / 100, transfer: row.transfer / 100, cash: row.cash / 100
